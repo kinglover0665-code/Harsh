@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Harsh DesigningStudio - Payments</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+:root{--bg1:#fffaf0;--bg2:#fef3e7;--card:#ffffff;--muted:#6b7280;--accent:#10b981}
+html,body{height:100%}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#0f172a;margin:0;padding:20px;display:flex;align-items:flex-start;justify-content:center}
+.wrap{width:100%;max-width:420px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.brand{font-weight:800;font-size:20px}
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 6px 30px rgba(15,23,42,0.08);margin-bottom:12px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prod{padding:10px;border-radius:10px;background:#f8fafc;border:1px solid #eef2ff;transition:0.2s;}
+.prod:hover{transform:scale(1.03)}
+.prod h4{margin:0 0 6px 0;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:600;font-size:14px;transition:0.2s;gap:6px}
+.btn-primary{background:linear-gradient(90deg,#4f46e5,#06b6d4);color:white;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.btn-gpay{background:#0ea5a4;color:white;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.btn-phonepe{background:#673ab7;color:white;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.btn:hover{opacity:0.9;transform:translateY(-1px)}
+.muted{color:var(--muted);font-size:13px}
+.center{text-align:center}
+input[type=text],input[type=tel]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;margin-top:8px}
+.small{font-size:13px;color:var(--muted)}
+.success{background:#ecfdf5;border:1px solid #bbf7d0;color:#065f46;padding:10px;border-radius:10px}
+.whatsapp-link{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:12px;background:#25D366;color:white;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:0.2s;font-size:14px;}
+.whatsapp-link:hover{opacity:0.9;transform:translateY(-1px)}
+@media (max-width:420px){.wrap{padding:0 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand">Harsh DesigningStudio</div>
+    <div class="small">Payments</div>
+  </div>
+
+  <div class="card" id="productsCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="font-weight:700">Choose designs</div>
+      <div class="small">Tap to add</div>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+
+  <div class="card" id="flowCard">
+    <div id="chooseStep">
+      <div style="font-weight:700;margin-bottom:8px">Checkout</div>
+      <div class="muted small">Subtotal: ₹ <span id="subtotal">0</span></div>
+      <div style="height:12px"></div>
+      <button id="payGpay" class="btn btn-gpay" style="width:100%"><i class="fab fa-google-pay"></i>Pay via Google Pay</button>
+      <div style="height:8px"></div>
+      <button id="payPhonepe" class="btn btn-phonepe" style="width:100%"><i class="fas fa-mobile-alt"></i>Pay via PhonePe</button>
+      <div style="height:8px"></div>
+      <button id="payUpi" class="btn" style="width:100%;background:#f3f4f6">Pay via UPI</button>
+      <div style="height:12px"></div>
+      <div class="small muted">We only need Name + Mobile to process orders. Works best on mobile.</div>
+
+      <div style="height:12px"></div>
+      <div class="center" style="font-weight:600;color:#0f172a;margin-bottom:6px;">
+        Aapke order ke bare me contact karein — Available 24/7
+      </div>
+      <div class="center">
+        <a href="https://wa.me/916355092424" target="_blank" class="whatsapp-link">
+          <i class="fab fa-whatsapp"></i> Contact HARSH on WhatsApp: 6355092424
+        </a>
+      </div>
+    </div>
+
+    <div id="loginStep" style="display:none;margin-top:8px">
+      <div style="font-weight:700;margin-bottom:8px">Quick details</div>
+      <div class="small muted">We only need this to identify your order — it won't be shared.</div>
+      <input id="custName" type="text" placeholder="Your name" />
+      <input id="custMobile" type="tel" placeholder="Mobile number (10 digits)" />
+      <div style="height:8px"></div>
+      <button id="continueToQR" class="btn btn-primary" style="width:100%">Continue to Payment</button>
+      <div style="height:8px"></div>
+      <button id="backToChoose1" class="btn" style="width:100%;background:#f3f4f6">Back</button>
+    </div>
+
+    <div id="qrStep" style="display:none;margin-top:8px;text-align:center">
+      <div style="font-weight:700;margin-bottom:6px">Proceed to Pay</div>
+      <div class="small muted">Click the button below to open your UPI app with amount pre-filled.</div>
+      <div style="height:12px"></div>
+      <button id="openGpayBtn" class="btn btn-gpay" style="width:100%">Open Google Pay</button>
+      <div style="height:8px"></div>
+      <button id="openPhonepeBtn" class="btn btn-phonepe" style="width:100%">Open PhonePe</button>
+      <div style="height:10px"></div>
+      <div class="small muted">After payment, copy the UTR/Txn ID and paste below.</div>
+    </div>
+
+    <div id="utrStep" style="display:none;margin-top:8px">
+      <div style="font-weight:700;margin-bottom:6px">Confirm payment</div>
+      <div class="small muted">Enter the UTR/Transaction ID from your UPI app</div>
+      <input id="utrInput" type="text" placeholder="Enter UTR / Transaction ID" />
+      <div id="utrErr" class="small" style="color:#ef4444;display:none;margin-top:6px">Please enter UTR</div>
+      <div style="height:8px"></div>
+      <button id="confirmBtn" class="btn btn-primary" style="width:100%">Confirm Payment</button>
+      <div style="height:8px"></div>
+      <button id="backToChoose2" class="btn" style="width:100%;background:#f3f4f6">Back</button>
+    </div>
+
+    <div id="successStep" style="display:none;margin-top:8px">
+      <div class="success" id="successMsg"></div>
+      <div style="height:8px"></div>
+      <button id="doneBtn" class="btn btn-primary" style="width:100%">Done</button>
+    </div>
+  </div>
+
+  <div style="height:16px"></div>
+  <div class="small center muted">
+    © <span id="year"></span> Harsh DesigningStudio — Pay via Google Pay / PhonePe
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  { id: 1, title: 'Logo Design', price: 799 },
+  { id: 2, title: 'Poster / Banner', price: 499 },
+  { id: 3, title: 'Social Media Post', price: 299 },
+  { id: 4, title: 'Business Card', price: 399 },
+  { id: 5, title: 'Magazine Cover', price: 1199 },
+  { id: 6, title: 'Invitation Card', price: 349 },
+  { id: 7, title: 'Letter Head', price: 299 },
+  { id: 8, title: 'Pamphlet', price: 499 }
+];
+
+const GOOGLE_PAY_UPI = '6355092424@fam';
+const PHONEPE_UPI = '6355092424@pay';
+
+let cart = [];
+const productsEl = document.getElementById('products');
+const subtotalEl = document.getElementById('subtotal');
+
+PRODUCTS.forEach(p => {
+  const d = document.createElement('div');
+  d.className = 'prod';
+  d.innerHTML = `<h4>${p.title}</h4><div class="small">₹${p.price}</div><div style="height:8px"></div><button class='btn' data-id='${p.id}'>Add</button>`;
+  productsEl.appendChild(d);
+});
+
+productsEl.querySelectorAll('button[data-id]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const id = Number(btn.getAttribute('data-id'));
+    const prod = PRODUCTS.find(x=>x.id===id);
+    const found = cart.find(c=>c.id===id);
+    if(found) found.qty++; else cart.push({...prod, qty:1});
+    updateSubtotal();
+    btn.textContent = 'Added'; setTimeout(()=>btn.textContent='Add',900);
+  });
+});
+
+function updateSubtotal(){
+  const s = cart.reduce((a,b)=>a + b.price * (b.qty||1),0);
+  subtotalEl.textContent = s;
+}
+
+const chooseStep = document.getElementById('chooseStep');
+const loginStep = document.getElementById('loginStep');
+const qrStep = document.getElementById('qrStep');
+const utrStep = document.getElementById('utrStep');
+const successStep = document.getElementById('successStep');
+
+function showStep(step){
+  chooseStep.style.display = step===1 ? 'block' : 'none';
+  loginStep.style.display = step===2 ? 'block' : 'none';
+  qrStep.style.display = step===3 ? 'block' : 'none';
+  utrStep.style.display = step===4 ? 'block' : 'none';
+  successStep.style.display = step===5 ? 'block' : 'none';
+}
+
+function isMobile(){ return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent); }
+
+const nameInput = document.getElementById('custName');
+const mobileInput = document.getElementById('custMobile');
+nameInput.value = 'HARSH';
+mobileInput.value = '6355092424';
+
+document.getElementById('payGpay').addEventListener('click',()=>{ if(cart.length===0){ alert('Please add items to cart before paying'); return; } showStep(2); });
+document.getElementById('payPhonepe').addEventListener('click',()=>{ if(cart.length===0){ alert('Please add items to cart before paying'); return; } showStep(2); });
+document.getElementById('payUpi').addEventListener('click',()=>{ if(cart.length===0){ alert('Please add items to cart before paying'); return; } showStep(2); });
+
+document.getElementById('backToChoose1').addEventListener('click',()=> showStep(1));
+
+document.getElementById('continueToQR').addEventListener('click',()=>{
+  const name=nameInput.value.trim();
+  const mobile=mobileInput.value.trim();
+  if(!name || !/^\d{10}$/.test(mobile)){ alert('Please enter valid name and 10-digit mobile number'); return; }
+  window._order={ name, mobile, items: cart.slice(), subtotal: Number(subtotalEl.textContent) };
+  
+  document.getElementById('successMsg').textContent = `✅ Payment received — your order is confirmed for ${name} (${mobile}). We'll message you soon. HARSH available 24/7 for queries.`;
+
+  showStep(3);
+});
+
+document.getElementById('openGpayBtn').addEventListener('click',()=>{
+  if(!isMobile()){ alert('Please open this page on your mobile to continue with Google Pay.'); return; }
+  const amt=Number(subtotalEl.textContent)||0;
+  const upi=`upi://pay?pa=${encodeURIComponent(GOOGLE_PAY_UPI)}&pn=${encodeURIComponent('Harsh DesigningStudio')}&am=${amt}&cu=INR`;
+  window.location.href=upi;
+  setTimeout(()=>{ showStep(4); },800);
+});
+
+document.getElementById('openPhonepeBtn').addEventListener('click',()=>{
+  if(!isMobile()){ alert('Please open this page on your mobile to continue with PhonePe.'); return; }
+  const amt=Number(subtotalEl.textContent)||0;
+  const upi=`upi://pay?pa=${encodeURIComponent(PHONEPE_UPI)}&pn=${encodeURIComponent('Harsh DesigningStudio')}&am=${amt}&cu=INR`;
+  window.location.href=upi;
+  setTimeout(()=>{ showStep(4); },800);
+});
+
+document.getElementById('confirmBtn').addEventListener('click',()=>{
+  const v=document.getElementById('utrInput').value.trim();
+  if(!v){ document.getElementById('utrErr').style.display='block'; return; }
+  document.getElementById('utrErr').style.display='none';
+  showStep(5);
+});
+
+document.getElementById('backToChoose2').addEventListener('click',()=> showStep(1));
+document.getElementById('doneBtn').addEventListener('click',()=>{
+  showStep(1);
+  cart=[]; updateSubtotal();
+  nameInput.value='HARSH';
+  mobileInput.value='6355092424';
+  document.getElementById('utrInput').value='';
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+showStep(1);
+</script>
+</body>
+</html>
