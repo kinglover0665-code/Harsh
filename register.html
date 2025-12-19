@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register | SG ESPORT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Poppins&display=swap" rel="stylesheet">
+<style>
+body{background:#0b0f14;color:#fff;font-family:Poppins}
+.box{max-width:500px;margin:40px auto;background:#121820;padding:25px;border-radius:15px}
+h2{font-family:Orbitron;color:#00ff9c;text-align:center}
+input,select,button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:8px;
+  border:none;
+}
+button{
+  background:#ff2e2e;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+.player{
+  border-top:1px solid #333;
+  margin-top:15px;
+  padding-top:10px;
+}
+.note{
+  font-size:13px;
+  color:#ccc;
+  margin-top:12px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Join Tournament</h2>
+
+<input placeholder="Team / Player Name">
+<input placeholder="WhatsApp Number">
+
+<select id="game">
+<option value="">Select Game</option>
+<option>Free Fire</option>
+<option>BGMI</option>
+</select>
+
+<select id="type" onchange="updatePlayers()">
+<option value="">Select Match Type</option>
+<option value="solo">Solo</option>
+<option value="duo">Duo</option>
+<option value="squad">Squad</option>
+</select>
+
+<select>
+<option>Select Mode</option>
+<option>Full Map</option>
+<option>CS Body</option>
+<option>One Tap</option>
+</select>
+
+<!-- PLAYER 1 -->
+<div class="player" id="p1">
+<input placeholder="Player 1 Name">
+<input placeholder="Player 1 UID">
+</div>
+
+<!-- PLAYER 2 -->
+<div class="player" id="p2">
+<input placeholder="Player 2 Name">
+<input placeholder="Player 2 UID">
+</div>
+
+<!-- PLAYER 3 -->
+<div class="player" id="p3">
+<input placeholder="Player 3 Name">
+<input placeholder="Player 3 UID">
+</div>
+
+<!-- PLAYER 4 -->
+<div class="player" id="p4">
+<input placeholder="Player 4 Name">
+<input placeholder="Player 4 UID">
+</div>
+
+<input type="file">
+
+<button>Submit Registration</button>
+
+<p class="note">
+✔ Solo → Player 1 only<br>
+✔ Duo → Player 1 & Player 2<br>
+✔ Squad → Player 1 to Player 4<br>
+✔ Upload payment screenshot (mandatory)<br>
+✔ Slot details will be sent on WhatsApp
+</p>
+</div>
+
+<script>
+function updatePlayers(){
+  let type = document.getElementById("type").value;
+
+  document.getElementById("p1").style.display = "block";
+  document.getElementById("p2").style.display = "none";
+  document.getElementById("p3").style.display = "none";
+  document.getElementById("p4").style.display = "none";
+
+  if(type === "duo"){
+    document.getElementById("p2").style.display = "block";
+  }
+  if(type === "squad"){
+    document.getElementById("p2").style.display = "block";
+    document.getElementById("p3").style.display = "block";
+    document.getElementById("p4").style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
